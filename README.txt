@@ -1,0 +1,1 @@
+INFO GAME 2026 — Upload index.html, banner.jpg and sw.js to GitHub repository root. The launch button opens https://gamerhack.github.io/ (external host). GoldHEN exploit and payload files are NOT bundled. Local cache only stores this site, not GamerHack. Firmware buttons are reference selection only.
