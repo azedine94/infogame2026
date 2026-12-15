@@ -1,0 +1,6 @@
+const CACHE='infogame-2026-v1';
+const FILES=['./','./index.html','./banner.jpg','./offline.appcache'];
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(let i=0;i<FILES.length;i++){await cache.add(FILES[i]);const clients=await self.clients.matchAll({includeUncontrolled:true});for(const client of clients)client.postMessage({type:'CACHE_PROGRESS',done:i+1,total:FILES.length});}await self.skipWaiting()})())});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith('infogame-')).map(k=>caches.delete(k)));await self.clients.claim()})())});
+self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith((async()=>{const cached=await caches.match(event.request);if(cached)return cached;return fetch(event.request)})())});
+self.addEventListener('message',event=>{if(event.data&&event.data.type==='CLEAR_CACHE')event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('infogame-')).map(k=>caches.delete(k)));event.source&&event.source.postMessage({type:'CACHE_CLEARED'})})())});
